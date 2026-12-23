@@ -1,21 +1,23 @@
 # Korean Particle (조사) Helper
 
 A tiny, dependency-free helper for game and app developers who insert Korean
-names, item names, or place names into sentences at runtime.
+character, item, or place names into sentences at runtime.
 
 Korean particles change form depending on whether the previous word ends
 in a final consonant (받침, *batchim*): 책**은** but 사과**는**, 책**을**
-but 사과**를**. If your game lets players name a character or pulls item names
-from a list, hard-coding one form will often produce the wrong particle. This helper picks the right form for you.
+but 사과**를**. If your app or game lets players name a character or pulls item names
+from a list, hard-coding one form will often produce the wrong particle. This helper picks the right form at runtime.
 
-This is a small utility, not a translator or a full Korean grammar
-engine. It only picks between the two forms of a particle pair.
+It only picks between the two forms of a particle pair. It is not a
+translator or a full Korean grammar engine.
 
 ## Files
 
+Each file is standalone. Copy the one you need into your project:
+
 - `korean_josa.py`: Python version
 - `korean-josa.js`: JavaScript version (Node `require` or `window.KoreanJosa` in a browser)
-- `korean_josa.gd`: Godot 4 (GDScript) version; copy this file into your project
+- `korean_josa.gd`: Godot 4 (GDScript) version
 - `test_korean_josa.py`: Test suite (`python3 test_korean_josa.py`)
 
 ## Quick start
@@ -45,7 +47,8 @@ formatJosa('{name:은/는} 왔다.', { name: '민준' }); // '민준은 왔다.'
 formatJosa('{name}은/는 왔다.', { name: '민준' });  // '민준은 왔다.'
 ```
 
-Both placeholder styles work: `{name:은/는}` and `{name}은/는`.
+Both placeholder styles work in Python and JavaScript:
+`{name:은/는}` and `{name}은/는`.
 
 ## Supported pairs
 
@@ -54,7 +57,8 @@ Both placeholder styles work: `{name:은/는}` and `{name}은/는`.
 이야말로/야말로, 이여/여, 이시여/시여, 이었/였, 이겠/겠,
 으로써/로써, 으로서/로서, 으로부터/로부터
 
-You can also pass any custom pair as `"batchimForm/noBatchimForm"`.
+You can also pass any custom pair as `"batchimForm/noBatchimForm"`
+(in both `attach` and `{name:...}` placeholders).
 
 ### The 으로/로 exception
 
@@ -63,9 +67,10 @@ batchim **or** when the batchim is `ㄹ` (서울로, 길로), and `으로` after
 any other batchim (부산으로, 집으로). The same rule applies to
 `으로써/로써`, `으로서/로서`, and `으로부터/로부터`.
 
-## Limitations
+## Behavior and limitations
 
-- Only the last meaningful character of the word is checked.
+- Only the last character before any trailing punctuation or closing
+  brackets is checked.
 - Hangul words: handled exactly, based on the final syllable.
 - Digits: uses the standard Sino-Korean reading of the final digit
   (0 영, 1 일, 2 이, 3 삼, 4 사, 5 오, 6 육, 7 칠, 8 팔, 9 구), so
