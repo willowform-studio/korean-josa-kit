@@ -3,7 +3,7 @@
 A tiny, dependency-free helper for game and app developers who insert Korean
 character, item, or place names into sentences at runtime.
 
-Korean particles change form depending on whether the previous word ends
+Many Korean particles change form depending on whether the previous word ends
 in a final consonant (받침, *batchim*): 책**은** but 사과**는**, 책**을**
 but 사과**를**. If your app or game lets players name a character or pulls item names
 from a list, hard-coding one form will often produce the wrong particle. This helper picks the right form at runtime.
@@ -86,7 +86,7 @@ any other batchim (부산으로, 집으로). The same rule applies to
   Pass `tolerance=True` (Python) / `true` (JS, GDScript) to output both
   forms instead of guessing, e.g. `별⭐은(는)`.
 - Trailing punctuation and closing quotes or brackets are ignored when
-  choosing the particle, and the particle goes after them:
+  choosing the particle, and the particle goes before them:
   `attach("책!", "을/를")` gives `"책을!"`, and `attach("「사과」", "은/는")`
   gives `"「사과」는"`.
 - This helper doesn't check honorifics, spacing, word order, or whether
@@ -96,15 +96,15 @@ any other batchim (부산으로, 집으로). The same rule applies to
 
 ## More Korean UI help from Willowform
 
-- Free sample of 30 Korean app UI strings, so you can check the style
+- Korean Form Tester is a free tool that checks whether Western-style validation rules for names, mobile numbers, addresses, postal codes, and Korean won (KRW) prices reject Korean inputs: https://willowform.willowform-support.workers.dev/korean-form-tester.html - Free sample of 30 Korean app UI strings, so you can check the style
   and format first:
-  https://willowform.gumroad.com/l/korean-app-ui-sample-30
+  https://willowform.gumroad.com/l/korean-app-ui-sample-30?utm_source=github&utm_medium=readme&utm_campaign=korean_josa_kit&utm_content=sample
 - Korean App UI Starter Pack: 280 pre-written Korean UI lines ($12):
-  https://willowform.gumroad.com/l/korean-app-ui-starter-pack
+  https://willowform.gumroad.com/l/korean-app-ui-starter-pack?utm_source=github&utm_medium=readme&utm_campaign=korean_josa_kit&utm_content=pack
 - Paid review: a manual check of up to 300 lines of your existing Korean
   UI text within 72 hours of payment, covering particles, spacing, tone,
   and lines that read like machine translation ($49):
-  https://willowform.gumroad.com/l/korean-ui-review
+  https://willowform.gumroad.com/l/korean-ui-review?utm_source=github&utm_medium=readme&utm_campaign=korean_josa_kit&utm_content=review
 
 The helper above is free to use in your project under the MIT license
 (see `LICENSE`).
@@ -115,5 +115,5 @@ This helper and its documentation were drafted with AI assistance
 and checked against Korean particle rules and an automated test suite
 (49 attach cases, including the 으로/로 ㄹ exception; the test suite
 covers the Python version, and the JavaScript version was checked
-against the same cases). If you spot a wrong result, please open an
+against the same cases). The GDScript version has not been run in Godot yet. If you spot a wrong result, please open an
 issue with an example word.
