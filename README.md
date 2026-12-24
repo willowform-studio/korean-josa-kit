@@ -96,7 +96,8 @@ any other batchim (부산으로, 집으로). The same rule applies to
 
 ## More Korean UI help from Willowform
 
-- Korean Form Tester is a free tool that checks whether Western-style validation rules for names, mobile numbers, addresses, postal codes, and Korean won (KRW) prices reject Korean inputs: https://willowform.willowform-support.workers.dev/korean-form-tester.html - Free sample of 30 Korean app UI strings, so you can check the style
+- Korean Form Tester is a free tool that checks whether Western-style validation rules for names, mobile numbers, addresses, postal codes, and Korean won (KRW) prices reject Korean inputs: https://willowform.willowform-support.workers.dev/korean-form-tester.html
+- Free sample of 30 Korean app UI strings, so you can check the style
   and format first:
   https://willowform.gumroad.com/l/korean-app-ui-sample-30?utm_source=github&utm_medium=readme&utm_campaign=korean_josa_kit&utm_content=sample
 - Korean App UI Starter Pack: 280 pre-written Korean UI lines ($12):
